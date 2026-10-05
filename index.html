@@ -192,15 +192,14 @@
     if(!isHttpUrl(u)) return;
     window.REDIRECT_URL=u;
     window.__HUB_LINK__=u;
-    var links=document.querySelectorAll("a.redirect-link,a.ref-btn,a.btn-register,a.cta-btn,#main-cta");
-    for(var i=0;i<links.length;i++){ links[i].setAttribute("href",u); links[i].href=u; }
-    try{ window.dispatchEvent(new CustomEvent("domainConfigLoaded",{detail:{url:u}})); }catch(err){}
+    var links=document.querySelectorAll('a.redirect-link,a.ref-btn,a.btn-register,a.cta-btn,#main-cta');
+    for(var i=0;i<links.length;i++){ links[i].setAttribute('href',u); links[i].href=u; }
   }
-  fetch("/domains.json?v="+Date.now()).then(function(r){return r.json();}).then(function(d){
+  fetch('/domains.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){
     if(!d) return;
-    var h=(window.location.hostname||"").toLowerCase();
-    var nh=h.replace(/^www\./,"");
-    var e=d[h]||d[nh]||d["www."+nh];
+    var h=(window.location.hostname||'').toLowerCase();
+    var nh=h.replace(/^www\./,'');
+    var e=d[h]||d[nh]||d['www.'+nh];
     apply(pick(e));
   }).catch(function(){});
 })();
